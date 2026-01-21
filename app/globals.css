@@ -1,26 +1,57 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --font-sans: var(--font-fredoka);
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* New palette from user reference */
+  /* Let's actually define them explicitly and update usages if needed. 
+     The user's image has 4 main colors: Purple, Yellow, Pink, Green.
+     I will map existing color names to these new values to instant-update the site look.
+  */
+  --color-brand-blue: #A463FF;
+  /* Mapping old Blue -> New Purple */
+  --color-brand-red: #FF007B;
+  /* Mapping old Red -> New Pink */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-bounce-slow: bounce 3s infinite;
+  --animate-blob: blob 7s infinite;
+
+  @keyframes blob {
+    0% {
+      transform: translate(0px, 0px) scale(1);
+    }
+
+    33% {
+      transform: translate(30px, -50px) scale(1.1);
+    }
+
+    66% {
+      transform: translate(-20px, 20px) scale(0.9);
+    }
+
+    100% {
+      transform: translate(0px, 0px) scale(1);
+    }
   }
 }
 
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+:root {
+  --background: #FEF9C3;
+  /* Light yellow background or white */
+  --foreground: #171717;
+}
+
+/* Force light mode for now as it fits the theme better */
 body {
-  background: var(--background);
+  background: #FAFAFA;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
 }
